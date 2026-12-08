@@ -1,0 +1,6 @@
+{
+  "status": "string",
+  "service": "string",
+  "timestamp": "string",
+  "checks": "object"
+}

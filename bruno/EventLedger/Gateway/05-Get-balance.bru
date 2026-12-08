@@ -1,0 +1,17 @@
+meta {
+  name: Get balance (via Account Service)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{gatewayUrl}}/accounts/{{accountId}}/balance
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 or 404 for unknown account", function () {
+    expect([200, 404]).to.include(res.getStatus());
+  });
+}

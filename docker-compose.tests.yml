@@ -1,0 +1,24 @@
+# Adds the containerised automation runner on top of docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.tests.yml up --build --abort-on-container-exit --exit-code-from automation
+name: event-ledger
+
+services:
+  automation:
+    build:
+      context: .
+      dockerfile: test/EventLedger.Automation/Dockerfile
+    depends_on:
+      account-service:
+        condition: service_healthy
+      event-gateway:
+        condition: service_healthy
+    environment:
+      Automation__Docker__ManageEnvironment: "false"
+      Automation__GatewayBaseUrl: "http://event-gateway:8080"
+      Automation__AccountServiceBaseUrl: "http://account-service:8080"
+      Automation__Logs__GatewayLogPath: "/logs/event-gateway/event-gateway.log"
+      Automation__Logs__AccountServiceLogPath: "/logs/account-service/account-service.log"
+    volumes:
+      - ./artifacts/logs/event-gateway:/logs/event-gateway:ro
+      - ./artifacts/logs/account-service:/logs/account-service:ro
+      - ./artifacts/test-results:/results

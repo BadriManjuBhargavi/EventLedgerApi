@@ -1,0 +1,9 @@
+{
+  "accountId": "string",
+  "currency": "string",
+  "balance": "number",
+  "transactionCount": "number",
+  "lastEventTimestamp?": "string",
+  "createdAt": "string",
+  "updatedAt": "string"
+}

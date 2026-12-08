@@ -1,0 +1,18 @@
+meta {
+  name: Get event by id
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{gatewayUrl}}/events/{{eventId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("found", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().eventId).to.equal(bru.getVar("eventId"));
+  });
+}

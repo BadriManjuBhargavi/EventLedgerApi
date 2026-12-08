@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <MSTest>
+    <!-- Safety net: a single test that runs longer than 2 minutes FAILS (with its name) instead of hanging the whole run. -->
+    <TestTimeout>120000</TestTimeout>
+  </MSTest>
+</RunSettings>

@@ -1,0 +1,31 @@
+meta {
+  name: Out-of-order demo (submit 10:05 first)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{gatewayUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "evt-ooo-{{$randomInt}}",
+    "accountId": "acct-bruno-ooo",
+    "type": "CREDIT",
+    "amount": 100,
+    "currency": "USD",
+    "eventTimestamp": "2026-05-15T10:05:00Z"
+  }
+}
+
+docs {
+  Send this, then change eventTimestamp to 10:03 (type DEBIT, amount 20) and 10:04 (CREDIT 50) and re-send.
+  GET /events?account=acct-bruno-ooo returns them ordered 10:03, 10:04, 10:05 and the balance is 130.
+}

@@ -1,0 +1,47 @@
+meta {
+  name: Create CREDIT event
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{gatewayUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Trace-ID: bruno-{{$guid}}
+}
+
+body:json {
+  {
+    "eventId": "{{eventId}}",
+    "accountId": "{{accountId}}",
+    "type": "CREDIT",
+    "amount": 150.00,
+    "currency": "USD",
+    "eventTimestamp": "2026-05-15T14:02:11Z",
+    "metadata": { "source": "bruno", "batchId": "B-9042" }
+  }
+}
+
+script:pre-request {
+  // A fresh eventId per run; re-send the same request to see the idempotent replay (200).
+  if (!bru.getVar("eventId")) {
+    bru.setVar("eventId", "evt-bruno-" + Date.now());
+  }
+}
+
+tests {
+  test("201 on first submit, 200 on replay", function () {
+    expect([200, 201]).to.include(res.getStatus());
+  });
+  test("event is APPLIED", function () {
+    expect(res.getBody().status).to.equal("APPLIED");
+  });
+  test("Trace-ID is echoed", function () {
+    expect(res.getHeader("trace-id")).to.be.a("string");
+  });
+}

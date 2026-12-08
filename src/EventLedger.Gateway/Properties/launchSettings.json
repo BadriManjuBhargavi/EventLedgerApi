@@ -1,0 +1,20 @@
+{
+  "profiles": {
+    "Gateway": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "AccountService__TimeoutMs": "2000",
+        "AccountService__MaxRetries": "2",
+        "AccountService__RetryBaseDelayMs": "50",
+        "AccountService__CircuitBreaker__FailureThreshold": "3",
+        "AccountService__CircuitBreaker__BreakDurationMs": "3000",
+        "AccountService__AllowAdminReset": "true"
+      }
+    }
+  }
+}

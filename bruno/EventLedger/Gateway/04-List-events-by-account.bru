@@ -1,0 +1,18 @@
+meta {
+  name: List events by account (ordered by eventTimestamp)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{gatewayUrl}}/events?account={{accountId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("ordered by eventTimestamp", function () {
+    const stamps = res.getBody().map(e => e.eventTimestamp);
+    expect(stamps).to.eql([...stamps].sort());
+  });
+}

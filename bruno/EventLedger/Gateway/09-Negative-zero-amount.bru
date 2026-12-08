@@ -1,0 +1,33 @@
+meta {
+  name: Negative - zero amount
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{gatewayUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "evt-bruno-zero",
+    "accountId": "{{accountId}}",
+    "type": "CREDIT",
+    "amount": 0,
+    "currency": "USD",
+    "eventTimestamp": "2026-05-15T14:02:11Z"
+  }
+}
+
+tests {
+  test("400 on amount", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().errors.map(e => e.field)).to.include("amount");
+  });
+}

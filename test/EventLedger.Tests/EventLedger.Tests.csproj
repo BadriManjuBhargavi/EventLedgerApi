@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>EventLedger.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="3.*" />
+    <PackageReference Include="Moq" Version="4.20.*" />
+    <!-- FluentAssertions 7.x is the last Apache-2.0 licensed line (8.x requires a commercial licence for non-OSS use). -->
+    <PackageReference Include="FluentAssertions" Version="7.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EventLedger.Gateway\EventLedger.Gateway.csproj" />
+    <ProjectReference Include="..\..\src\EventLedger.AccountService\EventLedger.AccountService.csproj" />
+  </ItemGroup>
+
+</Project>

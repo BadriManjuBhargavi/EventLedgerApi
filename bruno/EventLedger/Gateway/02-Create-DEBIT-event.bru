@@ -1,0 +1,32 @@
+meta {
+  name: Create DEBIT event
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{gatewayUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "evt-bruno-debit-{{$randomInt}}",
+    "accountId": "{{accountId}}",
+    "type": "DEBIT",
+    "amount": 20.00,
+    "currency": "USD",
+    "eventTimestamp": "2026-05-15T14:03:00Z"
+  }
+}
+
+tests {
+  test("created", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

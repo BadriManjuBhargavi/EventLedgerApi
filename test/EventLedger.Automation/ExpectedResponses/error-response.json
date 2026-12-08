@@ -1,0 +1,6 @@
+{
+  "code": "string",
+  "message": "string",
+  "traceId": "string",
+  "errors?": "array"
+}

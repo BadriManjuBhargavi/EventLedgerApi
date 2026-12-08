@@ -1,0 +1,33 @@
+meta {
+  name: Apply transaction
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{accountUrl}}/accounts/{{accountId}}/transactions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Trace-ID: bruno-{{$guid}}
+}
+
+body:json {
+  {
+    "eventId": "tx-bruno-{{$randomInt}}",
+    "type": "CREDIT",
+    "amount": 25.00,
+    "currency": "USD",
+    "eventTimestamp": "2026-05-15T14:02:11Z"
+  }
+}
+
+tests {
+  test("applied", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().duplicate).to.equal(false);
+  });
+}

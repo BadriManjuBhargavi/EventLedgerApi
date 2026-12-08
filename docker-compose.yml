@@ -1,0 +1,66 @@
+# Starts the two services:
+#   docker compose up --build
+#
+#   event-gateway   -> http://localhost:5000/swagger   (public API)
+#   account-service -> http://localhost:5001/swagger   (internal API, exposed only for Swagger/Bruno/tests)
+#
+# This compose file describes the TEST/DEMO environment: the Account Service has its test-only fault-injection hooks
+# switched on (FaultInjection__Enabled) and the Gateway runs with short, test-friendly resilience values and the
+# circuit-reset admin endpoint enabled. Keep these values in sync with test/EventLedger.Automation/appsettings.json.
+name: event-ledger
+
+services:
+  account-service:
+    build:
+      context: .
+      dockerfile: src/EventLedger.AccountService/Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Sqlite: "Data Source=/data/account-service.db"
+      Logging__JsonFile__Path: "/logs/account-service.log"
+      FaultInjection__Enabled: "true"
+    volumes:
+      - account-data:/data
+      - ./artifacts/logs/account-service:/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  event-gateway:
+    build:
+      context: .
+      dockerfile: src/EventLedger.Gateway/Dockerfile
+    ports:
+      - "5000:8080"
+    depends_on:
+      account-service:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Sqlite: "Data Source=/data/event-gateway.db"
+      Logging__JsonFile__Path: "/logs/event-gateway.log"
+      AccountService__BaseUrl: "http://account-service:8080"
+      AccountService__TimeoutMs: "2000"
+      AccountService__MaxRetries: "2"
+      AccountService__RetryBaseDelayMs: "50"
+      AccountService__CircuitBreaker__FailureThreshold: "3"
+      AccountService__CircuitBreaker__BreakDurationMs: "3000"
+      AccountService__AllowAdminReset: "true"
+    volumes:
+      - gateway-data:/data
+      - ./artifacts/logs/event-gateway:/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  account-data:
+  gateway-data:

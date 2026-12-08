@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "Gateway + Account Service",
+    "Projects": [
+      { "Path": "src\\EventLedger.AccountService\\EventLedger.AccountService.csproj", "Action": "Start" },
+      { "Path": "src\\EventLedger.Gateway\\EventLedger.Gateway.csproj", "Action": "Start" }
+    ]
+  }
+]

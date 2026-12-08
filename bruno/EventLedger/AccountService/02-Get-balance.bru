@@ -1,0 +1,11 @@
+meta {
+  name: Get balance
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{accountUrl}}/accounts/{{accountId}}/balance
+  body: none
+  auth: none
+}

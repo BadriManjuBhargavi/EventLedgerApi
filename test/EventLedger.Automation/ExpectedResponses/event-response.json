@@ -1,0 +1,13 @@
+{
+  "eventId": "string",
+  "accountId": "string",
+  "type": "string",
+  "amount": "number",
+  "currency": "string",
+  "eventTimestamp": "string",
+  "metadata?": "object",
+  "status": "string",
+  "failureReason?": "string",
+  "receivedAt": "string",
+  "processedAt": "string"
+}

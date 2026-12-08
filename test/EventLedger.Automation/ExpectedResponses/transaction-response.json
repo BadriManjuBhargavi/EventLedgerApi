@@ -1,0 +1,11 @@
+{
+  "eventId": "string",
+  "accountId": "string",
+  "type": "string",
+  "amount": "number",
+  "currency": "string",
+  "eventTimestamp": "string",
+  "balance": "number",
+  "duplicate": "boolean",
+  "appliedAt": "string"
+}

@@ -1,0 +1,7 @@
+{
+  "accountId": "string",
+  "balance": "number",
+  "currency": "string",
+  "transactionCount": "number",
+  "asOf": "string"
+}
